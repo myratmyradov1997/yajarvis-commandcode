@@ -1,0 +1,83 @@
+{
+  "id": "commandcode-llm",
+  "name": "Command Code",
+  "version": "1.1.1",
+  "description": "Текстовая модель для режима «Свой пайплайн» по подписке Command Code: DeepSeek или Kimi. Умеет пользоваться инструментами колонки.",
+  "author": "myratmyradov1997",
+  "kind": "lua",
+  "main": "main.lua",
+  "api": 1,
+  "category": "assistant",
+  "types": [
+    "llm"
+  ],
+  "icon": "bolt",
+  "provides": [
+    "llm"
+  ],
+  "min_core": "0.11.9",
+  "permissions": [
+    "network"
+  ],
+  "network_allow": [
+    "api.commandcode.ai"
+  ],
+  "settings": [
+    {
+      "key": "api_key",
+      "label": "Ключ Command Code",
+      "type": "password",
+      "required": true,
+      "hint": "Начинается с user_. На Mac лежит в ~/.commandcode/auth.json, поле apiKey"
+    },
+    {
+      "key": "model",
+      "label": "Модель",
+      "type": "select",
+      "options": [
+        "deepseek/deepseek-v4.1-flash-fast",
+        "deepseek/deepseek-v4.1-flash",
+        "moonshotai/Kimi-K3.2-Flash",
+        "deepseek/deepseek-v4-flash-fast",
+        "deepseek/deepseek-v4.1-flash-ultrafast"
+      ],
+      "option_labels": {
+        "deepseek/deepseek-v4.1-flash-fast": "DeepSeek V4.1 Flash Fast",
+        "deepseek/deepseek-v4.1-flash": "DeepSeek V4.1 Flash",
+        "moonshotai/Kimi-K3.2-Flash": "Kimi K3.2 Flash: медленнее",
+        "deepseek/deepseek-v4-flash-fast": "DeepSeek V4 Flash Fast: доступна не везде",
+        "deepseek/deepseek-v4.1-flash-ultrafast": "DeepSeek V4.1 Flash Ultrafast: дороже по токенам"
+      },
+      "default": "deepseek/deepseek-v4.1-flash-fast",
+      "hint": "Если модель выбрана в профиле ассистента, работает она"
+    },
+    {
+      "key": "spare_model",
+      "label": "Запасная модель",
+      "type": "select",
+      "options": [
+        "deepseek/deepseek-v4.1-flash-fast",
+        "deepseek/deepseek-v4.1-flash",
+        "moonshotai/Kimi-K3.2-Flash",
+        "deepseek/deepseek-v4-flash-fast",
+        "deepseek/deepseek-v4.1-flash-ultrafast"
+      ],
+      "option_labels": {
+        "deepseek/deepseek-v4.1-flash-fast": "DeepSeek V4.1 Flash Fast",
+        "deepseek/deepseek-v4.1-flash": "DeepSeek V4.1 Flash",
+        "moonshotai/Kimi-K3.2-Flash": "Kimi K3.2 Flash: медленнее",
+        "deepseek/deepseek-v4-flash-fast": "DeepSeek V4 Flash Fast: доступна не везде",
+        "deepseek/deepseek-v4.1-flash-ultrafast": "DeepSeek V4.1 Flash Ultrafast: дороже по токенам"
+      },
+      "default": "deepseek/deepseek-v4.1-flash",
+      "hint": "Ответит, если основная промолчала, не успела или недоступна"
+    }
+  ],
+  "actions": [
+    {
+      "id": "test-connection",
+      "label": "Проверить связь"
+    }
+  ],
+  "homepage": "https://github.com/myratmyradov1997/yajarvis-commandcode"
+}
